@@ -36,6 +36,8 @@ export interface CollectionFile {
   size: number | null;
   /** Date ISO de dernière modification ou d'ajout, si fournie. */
   date: string | null;
+  /** Miniature fournie par la plateforme (`thumbnail.url`), si elle existe. */
+  thumbnail: string | null;
 }
 
 export interface CollectionResult {
@@ -175,6 +177,7 @@ export function normalizeEntry(entry: unknown, index: number, base: string): Col
     mimeType: firstString(sources, ["mimeType", "mimetype", "contentType", "type", "format"]),
     size: firstNumber(sources, ["size", "fileSize", "sizeInBytes", "bytes", "contentLength"]),
     date: date && !Number.isNaN(Date.parse(date)) ? date : null,
+    thumbnail: isObject(entry.thumbnail) ? safeUrl(firstString([entry.thumbnail], ["url"]), base) : null,
   };
 }
 

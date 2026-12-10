@@ -68,12 +68,13 @@ describe("normalizeEntry", () => {
       mimeType: "application/pdf",
       size: 3956,
       date: "2026-11-02T09:00:00Z",
+      thumbnail: "https://app.example.com/api/media/thumb/665ee36c.jpg",
     });
   });
   it("reads flat entries", () => {
     expect(
       normalizeEntry({ id: "1", fileName: "Rapport.pdf", url: "https://cdn.example.com/r.pdf", mimeType: "application/pdf", size: 2048 }, 0, BASE),
-    ).toEqual({ id: "1", name: "Rapport.pdf", url: "https://cdn.example.com/r.pdf", mimeType: "application/pdf", size: 2048, date: null });
+    ).toEqual({ id: "1", name: "Rapport.pdf", url: "https://cdn.example.com/r.pdf", mimeType: "application/pdf", size: 2048, date: null, thumbnail: null });
   });
   it("reads files nested in medium / resourceInfo", () => {
     const file = normalizeEntry(

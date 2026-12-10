@@ -101,13 +101,32 @@ export const stripBlockDecoration = (widget: Element): void => {
  * variables CSS s'héritent à travers la shadow root, contrairement aux
  * styles de la page : `var(--variable, repli)` prend la valeur du thème si
  * elle est définie, sinon la valeur de repli.
+ *
+ * Ordre : variables `--designer-*` / `--sb-*` de la nouvelle UX (relevées sur
+ * une vraie plateforme en décembre 2026), puis variables `legacy`, qui y
+ * sont vides mais peuvent exister ailleurs, puis valeur fixe.
  */
 export const TYPOGRAPHY: Record<string, string> = {
-  color: "var(--sb-color-legacy-text-color, #000000)",
-  "font-family": "var(--sb-typography-body-font-family, Avenir, sans-serif)",
-  "font-size": "var(--sb-typography-body-font-size, 16px)",
-  "font-weight": "var(--sb-typography-body-font-weight, 400)",
-  "line-height": "var(--sb-typography-body-line-height, 26px)",
+  color: "var(--sb-text-color-neutral-strong, var(--sb-color-legacy-text-color, #000000))",
+  "font-family": "var(--designer-body-font-family, var(--sb-typography-body-font-family, Avenir, sans-serif))",
+  "font-size": "var(--designer-body-font-size, var(--sb-typography-body-font-size, 16px))",
+  "font-weight": "var(--designer-body-font-weight, var(--sb-typography-body-font-weight, 400))",
+  "line-height": "var(--designer-body-line-height, var(--sb-typography-body-line-height, 26px))",
+};
+
+/** Couleurs et titre du thème, même principe de repli. */
+export const THEME = {
+  link: "var(--designer-link-color, var(--sb-link-text-color-primary, var(--sb-color-legacy-link-color, #1a5d5b)))",
+  linkDecoration: "var(--designer-link-text-decoration, none)",
+  muted: "var(--sb-text-color-neutral-medium, rgba(0, 0, 0, 0.6))",
+  divider: "var(--sb-border-color-neutral-weak, rgba(0, 0, 0, 0.08))",
+  hover: "var(--sb-background-color-neutral-weak, rgba(0, 0, 0, 0.04))",
+  heading: {
+    fontFamily: "var(--designer-title-small-font-family, inherit)",
+    fontSize: "var(--designer-title-small-font-size, 1.15em)",
+    fontWeight: "var(--designer-title-small-font-weight, 600)",
+    lineHeight: "var(--designer-title-small-line-height, normal)",
+  },
 };
 
 /** Applique au conteneur du widget la typographie et la couleur du thème. */

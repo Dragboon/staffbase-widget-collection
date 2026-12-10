@@ -19,9 +19,9 @@ export const COLLECTION_ID_ATTR = "collection-id";
 export const HEADING_ATTR = "heading";
 /** Tri : "name" (nom, défaut), "recent" (plus récents d'abord), "none" (ordre de l'API). */
 export const SORT_ATTR = "sort";
-/** Nombre maximal de fichiers affichés (0 ou vide : tous). */
+/** Nombre de fichiers affichés d'abord, les autres derrière un bouton (0 ou vide : tous). */
 export const MAX_ITEMS_ATTR = "max-items";
-/** "true" : affiche le type et la taille de chaque fichier. */
+/** "true" : affiche la taille et la date de chaque fichier. */
 export const SHOW_DETAILS_ATTR = "show-details";
 
 /** Attributs déclarés : exactement les champs du formulaire. */
@@ -59,14 +59,14 @@ export const configurationSchema: JSONSchema7 = {
     },
     [MAX_ITEMS_ATTR]: {
       type: "integer",
-      title: "Nombre maximal de fichiers",
-      description: "0 : tous les fichiers.",
+      title: "Nombre de fichiers affichés d'abord",
+      description: "Les suivants s'affichent avec le bouton « Afficher les autres fichiers ». 0 : tous les fichiers.",
       minimum: 0,
       default: 0,
     },
     [SHOW_DETAILS_ATTR]: {
       type: "boolean",
-      title: "Afficher le type et la taille des fichiers",
+      title: "Afficher la taille et la date des fichiers",
       default: true,
     },
   },

@@ -28,7 +28,7 @@ describe("Widget integration", () => {
           entries: [
             {
               id: "1",
-              created: "2026-11-02T09:00:00Z",
+              created: "2026-11-02T12:00:00Z",
               mimeType: "application/pdf",
               type: "pdf",
               fileName: "Note 2.pdf",
@@ -47,9 +47,10 @@ describe("Widget integration", () => {
     document.body.appendChild(widget);
 
     expect(await screen.findByText("Notes de service")).toBeInTheDocument();
-    const link = await screen.findByRole("link", { name: "Note 2.pdf" });
+    const link = await screen.findByRole("link", { name: /^Note 2\.pdf/ });
     expect(link).toHaveAttribute("href", `${window.location.origin}/api/media/secure/external/v2/raw/upload/1.pdf`);
-    expect(screen.getByText("PDF · 2 Ko")).toBeInTheDocument();
+    expect(screen.getByText("2 Ko · 2 nov. 2026")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Télécharger Note 2.pdf" })).toHaveAttribute("download");
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringMatching(/\/api\/medialibrary\/collections\/abc123\/entries\?limit=500$/),
       expect.objectContaining({ credentials: "include" }),
